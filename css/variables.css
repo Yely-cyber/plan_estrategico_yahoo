@@ -1,0 +1,66 @@
+/* =========================================================
+   VARIABLES GLOBALES · Paleta morada de Yahoo
+   ========================================================= */
+:root {
+  /* Colores de marca */
+  --purple-900: #2a0a5e;
+  --purple-800: #3b0f8c;
+  --purple-700: #5f01d1;   /* morado principal Yahoo */
+  --purple-600: #6e2ce0;
+  --purple-500: #7b3ff2;
+  --purple-300: #b9a1f7;
+  --purple-100: #ede7fd;
+  --purple-50:  #f6f2ff;
+
+  /* Colores de apoyo (FODA, estados) */
+  --green:  #1f9d55;   /* Fortalezas / Oportunidades */
+  --red:    #d64545;   /* Amenazas / Debilidades */
+  --amber:  #e0a100;
+  --blue:   #2b6cd9;
+
+  /* Neutros */
+  --text:        #1d1b26;
+  --text-muted:  #5c5870;
+  --border:      #e4e0ef;
+  --bg:          #ffffff;
+  --bg-tinted:   #f4f0fc;
+  --white:       #ffffff;
+
+  /* Degradado del hero */
+  --gradient-hero: linear-gradient(120deg, var(--purple-900) 0%, var(--purple-700) 55%, var(--purple-500) 100%);
+
+  /* Tipografía */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.6rem;
+  --fs-2xl: 2.2rem;
+  --fs-3xl: clamp(2.2rem, 4.5vw, 3.4rem);
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Bordes y sombras */
+  --radius-sm: 6px;
+  --radius:    12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 3px rgba(42, 10, 94, 0.08);
+  --shadow:    0 6px 20px rgba(42, 10, 94, 0.10);
+  --shadow-lg: 0 14px 40px rgba(42, 10, 94, 0.16);
+
+  /* Layout */
+  --container: 1160px;
+  --navbar-h: 68px;
+
+  /* Transiciones */
+  --transition: 0.25s ease;
+}

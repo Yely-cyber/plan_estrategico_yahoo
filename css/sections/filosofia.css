@@ -1,0 +1,58 @@
+/* =========================================================
+   SECCIÓN 02 · Filosofía
+   ========================================================= */
+
+/* ---------- Misión y visión ---------- */
+.statement {
+  position: relative;
+  padding: var(--space-8);
+  overflow: hidden;
+}
+.statement::before {          /* franja morada superior */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-hero);
+}
+.statement h3 {
+  font-size: var(--fs-xl);
+  color: var(--purple-800);
+  margin: var(--space-4) 0 var(--space-3);
+}
+.statement p {
+  font-size: var(--fs-lg);
+  line-height: 1.65;
+}
+
+/* ---------- Valores ---------- */
+.value { text-align: left; }
+.value h4 {
+  font-size: var(--fs-md);
+  margin: var(--space-4) 0 var(--space-2);
+}
+.value p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Políticas ---------- */
+.policy-item {
+  padding: var(--space-4);
+  border-left: 3px solid var(--purple-500);
+  background: var(--purple-50);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.policy-item h5 {
+  font-size: var(--fs-sm);
+  color: var(--purple-800);
+  margin-bottom: var(--space-1);
+}
+.policy-item p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}

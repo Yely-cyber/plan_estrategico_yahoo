@@ -1,0 +1,222 @@
+/* =========================================================
+   SECCIÓN 01 · Institución
+   ========================================================= */
+
+/* ---------- Acerca de Yahoo ---------- */
+.about .subsection__title {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-6);
+}
+.about p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: var(--space-6);
+}
+.about p:last-child { margin-bottom: 0; }
+
+/* ---------- Tarjeta de ubicación (mapa real + dirección) ---------- */
+.location {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+.location:hover { transform: none; }      /* que no se mueva al usar el mapa */
+
+.location__map {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--purple-50);
+}
+
+/* El cuadro blanco de Google no se puede borrar (está dentro del iframe),
+   así que subimos el mapa 150px y el contenedor lo recorta. */
+.location__map iframe {
+  position: absolute;
+  top: -150px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 150px);
+  border: 0;
+  display: block;
+}
+
+/* Botón propio y pequeño "Abrir en Maps" */
+.location__open {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--purple-700);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: background var(--transition), color var(--transition);
+}
+.location__open:hover {
+  background: var(--purple-700);
+  color: var(--white);
+}
+
+.location__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+}
+.location__info strong { font-size: var(--fs-lg); }
+.location__info p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Tarjetas de servicios ---------- */
+.service {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid var(--accent);
+}
+.service__img {
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+  background: var(--purple-50);
+}
+.service__img img { height: 100%; object-fit: cover; object-position: top; }
+
+.service__body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;                         /* ocupa el alto restante de la tarjeta */
+}
+
+/* Botón "Visitar sitio": siempre al fondo de la tarjeta, del color del servicio */
+.service__btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+.service__btn:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+.service__btn .icon { transition: transform var(--transition); }
+.service__btn:hover .icon { transform: translateX(3px); }
+.service__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-md);
+  margin-bottom: var(--space-2);
+}
+.service__name .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.service__body p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Organigrama ---------- */
+.org {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.org__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+.org__node strong { font-size: var(--fs-md); }
+.org__node small { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.4; }
+
+.org__role {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.org__node--board {
+  max-width: 380px;
+  background: var(--purple-900);
+  border-color: var(--purple-900);
+  color: var(--white);
+}
+.org__node--board small { color: rgba(255, 255, 255, 0.75); }
+
+.org__node--ceo {
+  min-width: 260px;
+  background: var(--purple-700);
+  border-color: var(--purple-700);
+  color: var(--white);
+}
+
+/* Línea vertical entre niveles */
+.org__line {
+  width: 2px;
+  height: 32px;
+  background: var(--purple-300);
+}
+
+/* Fila de directivos con línea horizontal que los une */
+.org__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  padding-top: 32px;
+}
+.org__row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--purple-300);
+}
+.org__row .org__node { position: relative; }
+.org__row .org__node::before {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  width: 2px;
+  height: 32px;
+  background: var(--purple-300);
+}

@@ -1,0 +1,141 @@
+/* =========================================================
+   SECCIÓN 03 · Auditoría (O, A, F, D)
+   ========================================================= */
+
+/* Pestañas sin caja blanca alrededor: botones tipo "pastilla" */
+.tabs--plain {
+  background: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.tabs--plain .tabs__list {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin-bottom: var(--space-8);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.tabs--plain .tabs__btn {
+  border-bottom: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.3rem;
+}
+.tabs--plain .tabs__btn.is-active {
+  background: var(--purple-700);
+  color: var(--white);
+}
+.tabs--plain .tabs__panel { padding: 0; }
+
+/* ---------- Columna (Oportunidades / Amenazas / ...) ---------- */
+/* Todas las columnas usan el morado de la marca */
+.factor-col {
+  --tone: var(--purple-700);
+  --tone-bg: var(--purple-100);
+}
+
+.factor-col__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 2px solid var(--tone);
+}
+.factor-col__head h4 { font-size: var(--fs-lg); }
+
+.factor-col__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: var(--tone-bg);
+  color: var(--tone);
+}
+
+.factor-col__count {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--tone);
+  background: var(--tone-bg);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* ---------- Acordeón de cada factor ---------- */
+.factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.factor {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.factor:hover { border-color: var(--tone); }
+.factor[open] {
+  border-color: var(--tone);
+  box-shadow: var(--shadow-sm);
+}
+
+.factor summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+.factor summary::-webkit-details-marker { display: none; }
+
+.factor__code {
+  flex-shrink: 0;
+  min-width: 38px;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--white);
+  background: var(--tone);
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--radius-sm);
+}
+
+.factor__title {
+  flex: 1;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Flechita que gira al abrir */
+.factor__chevron {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+  transition: transform var(--transition);
+  margin-right: 4px;
+}
+.factor[open] .factor__chevron { transform: rotate(-135deg); }
+
+.factor__text {
+  padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 38px + var(--space-3));
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+  animation: fadeIn 0.25s ease;
+}
+
+@media (max-width: 600px) {
+  .factor__text { padding-left: var(--space-4); }
+}

@@ -1,0 +1,75 @@
+/* =========================================================
+   RESPONSIVE · tablet y móvil
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .navbar__menu { gap: var(--space-4); }
+  .hero__image { width: 75%; }
+  .grid--5 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .org__row { grid-template-columns: repeat(3, 1fr); padding-top: var(--space-4); }
+  .org__row::before,
+  .org__row .org__node::before { display: none; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* Móvil: menú hamburguesa */
+@media (max-width: 860px) {
+  .navbar__toggle { display: flex; }
+
+  .navbar__menu {
+    position: fixed;
+    top: var(--navbar-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    padding: var(--space-2) var(--space-6) var(--space-4);
+    transform: translateY(-120%);
+    transition: transform var(--transition);
+    z-index: -1;
+  }
+  .navbar__menu.is-open { transform: translateY(0); }
+
+  .navbar__link {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .navbar__link::after { display: none; }
+
+  /* Hamburguesa → X */
+  .navbar__toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar__toggle.is-open span:nth-child(2) { opacity: 0; }
+  .navbar__toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+@media (max-width: 760px) {
+  .grid--2,
+  .grid--3 { grid-template-columns: 1fr; }
+  .grid--5,
+  .org__row { grid-template-columns: repeat(2, 1fr); }
+  .tabs__panel { padding: var(--space-6) var(--space-4); }
+}
+
+@media (max-width: 600px) {
+  .grid--4,
+  .grid--5,
+  .org__row { grid-template-columns: 1fr; }
+  .statement { padding: var(--space-6); }
+  .statement p { font-size: var(--fs-md); }
+  .navbar__actions .btn { display: none; }
+  .section { padding: var(--space-12) 0; }
+  .section__title { font-size: var(--fs-xl); }
+  /* En celular la foto pasa a ser fondo completo con capa morada más fuerte */
+  .hero { min-height: 88vh; }
+  .hero__image {
+    width: 100%;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+  .hero__image::after { background: rgba(59, 15, 140, 0.72); }
+  .footer__inner { grid-template-columns: 1fr; }
+}

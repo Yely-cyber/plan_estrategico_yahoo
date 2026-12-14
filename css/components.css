@@ -1,0 +1,188 @@
+/* =========================================================
+   COMPONENTES REUTILIZABLES
+   grids · tarjetas · íconos · badges · pestañas · visor
+   ========================================================= */
+
+/* ---------- Grids ---------- */
+.grid { display: grid; gap: var(--space-6); }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--5 { grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+.grid--auto { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.grid--center { align-items: center; gap: var(--space-12); }
+
+/* Márgenes de apoyo */
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+
+/* Cabecera de subsección con botón a la derecha */
+.subsection__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+}
+.subsection__head .subsection__title { margin-bottom: var(--space-1); }
+
+/* ---------- Tarjeta base ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--purple-300);
+}
+
+.card--media { padding: var(--space-3); }
+.card--media figcaption {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: var(--space-3);
+}
+
+/* ---------- Caja de ícono ---------- */
+.icon { width: 22px; height: 22px; flex-shrink: 0; }
+.icon--sm { width: 16px; height: 16px; }
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--purple-100);
+  color: var(--purple-700);
+  flex-shrink: 0;
+}
+.icon-box--lg { width: 56px; height: 56px; }
+.icon-box--lg .icon { width: 28px; height: 28px; }
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--purple-700);
+  background: var(--purple-100);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* ---------- Enlace con flecha ---------- */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--purple-700);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.link:hover { text-decoration: underline; }
+
+/* ---------- Imagen ampliable ---------- */
+.zoomable {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
+}
+.zoomable img { width: 100%; transition: transform 0.4s ease; }
+.zoomable:hover img { transform: scale(1.04); }
+.zoomable__hint {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--purple-700);
+}
+
+/* ---------- Pestañas ---------- */
+.tabs {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.tabs__list {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--purple-50);
+  overflow-x: auto;
+}
+.tabs__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+.tabs__btn:hover { color: var(--purple-700); }
+.tabs__btn.is-active {
+  color: var(--purple-700);
+  border-bottom-color: var(--purple-700);
+  background: var(--white);
+}
+.tabs__panel { display: none; padding: var(--space-8); }
+.tabs__panel.is-active { display: block; animation: fadeIn 0.3s ease; }
+.tabs__intro { color: var(--text-muted); margin-bottom: var(--space-6); max-width: 760px; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Visor de imágenes (lightbox) ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background: rgba(20, 6, 46, 0.85);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox__figure { max-width: 1100px; max-height: 100%; text-align: center; }
+.lightbox__figure img {
+  max-height: 80vh;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+.lightbox__figure figcaption { color: var(--white); margin-top: var(--space-3); font-size: var(--fs-sm); }
+.lightbox__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-6);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--white);
+}

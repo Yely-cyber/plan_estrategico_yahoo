@@ -1,0 +1,220 @@
+/* =========================================================
+   SECCIÓN 05 · Etapa de Decisión (MPEC + ejes estratégicos)
+   Usa también las clases de tabla de matrices.css
+   ========================================================= */
+#ejes .card:hover { transform: none; }
+#ejes .subsection + .subsection { margin-top: var(--space-16); }
+#ejes .matrix__table--full { margin-bottom: var(--space-6); }
+
+/* ---------- Tabla MPEC: filas de subtotal y total por bloque ---------- */
+.table--mpec { min-width: 900px; table-layout: fixed; }  /* columnas fijas: no cambian al abrir/cerrar */
+.table--mpec .table__subtotal td {
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  color: var(--purple-800);
+  background: var(--purple-50);
+}
+.table--mpec .table__blocktotal td {
+  font-weight: 800;
+  color: var(--purple-900);
+  background: var(--purple-100);
+  border-bottom: 2px solid var(--purple-300);
+}
+.table--mpec .table__subtotal td.is-main,
+.table--mpec .table__blocktotal td.is-main { background: var(--purple-300); }
+
+/* ---------- Ejes: tarjetas selectoras ---------- */
+.ejes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* los 4 ejes en una sola fila */
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.eje-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--purple-300);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.eje-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.eje-card.is-active {
+  border-color: var(--purple-700);
+  border-left-color: var(--purple-700);
+  background: var(--purple-50);
+  box-shadow: var(--shadow);
+}
+
+.eje-card__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--purple-100);
+  color: var(--purple-700);
+  transition: background var(--transition), color var(--transition);
+}
+.eje-card__icon .icon { width: 22px; height: 22px; }
+.eje-card.is-active .eje-card__icon { background: var(--purple-700); color: var(--white); }
+
+.eje-card__body { display: flex; flex-direction: column; gap: 2px; }
+.eje-card__body strong { font-size: var(--fs-md); color: var(--text); line-height: 1.3; }
+.eje-card__num {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--purple-700);
+}
+.eje-card__text { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.5; margin-top: 2px; }
+
+/* ---------- Panel del plan operativo ---------- */
+.eje-panels { padding: var(--space-8); }
+.eje-panel { display: none; }
+.eje-panel.is-active { display: block; animation: fadeIn 0.3s ease; }
+
+.eje-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+.eje-panel__head h4 { flex: 1; font-size: var(--fs-xl); color: var(--purple-900); }
+
+/* Filas del plan: objetivo · acciones · responsable · indicador */
+.plan { margin-bottom: var(--space-6); }
+
+.plan__row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.8fr 1fr 1.5fr;
+  gap: var(--space-6);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+.plan__row--head {
+  padding-top: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--purple-800);
+  border-bottom: 2px solid var(--purple-300);
+}
+
+.plan__goal {
+  display: flex;
+  gap: var(--space-3);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+.plan__n {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--purple-700);
+  color: var(--white);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+.plan__actions { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.55; }
+
+.plan__owner {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--purple-700);
+  background: var(--purple-100);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+  width: fit-content;
+}
+
+.plan__kpi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.plan__kpi .icon { color: var(--purple-700); margin-top: 3px; }
+
+/* Etiquetas que solo se ven en móvil (cuando no hay encabezado de columnas) */
+.plan__label { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .plan__row { grid-template-columns: 1fr 1fr; }
+  .plan__row--head { display: none; }
+  .plan__label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .plan__kpi .plan__label { grid-column: 1 / -1; }
+}
+@media (max-width: 1024px) {
+  .ejes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .ejes-grid { grid-template-columns: 1fr; }
+  .plan__row { grid-template-columns: 1fr; gap: var(--space-3); }
+  .eje-panels { padding: var(--space-6) var(--space-4); }
+}
+
+/* ---------- MPEC: grupos desplegables ---------- */
+.mpec-group:not(.is-open) tr:not(.mpec-group__head) { display: none; }
+
+.mpec-group__head td {
+  padding: 0;
+  background: var(--white) !important;
+  border-bottom: 1px solid var(--purple-300);
+}
+.mpec-group__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-3);
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--purple-700);
+  transition: background var(--transition);
+}
+.mpec-group__btn:hover { background: var(--purple-50); }
+.mpec-group__btn small {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.mpec-group__btn .factor__chevron { margin-left: auto; }
+.mpec-group.is-open .factor__chevron { transform: rotate(-135deg); }
+.mpec-group.is-open tr:not(.mpec-group__head) td { animation: fadeIn 0.25s ease; }
+/* Los nombres de las estrategias pueden ocupar dos líneas */
+.table--mpec thead th { white-space: normal; line-height: 1.3; vertical-align: middle; }
